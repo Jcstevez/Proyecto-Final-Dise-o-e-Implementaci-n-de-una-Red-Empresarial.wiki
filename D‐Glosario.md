@@ -245,4 +245,4 @@ Definiciones de los términos técnicos, acrónimos y conceptos utilizados a lo 
 
 ---
 
-⬅ [C. Referencias IEEE](C-Referencias-IEEE) · 🏠 [Inicio](Home)
+ 🏠 [Inicio](Home)
