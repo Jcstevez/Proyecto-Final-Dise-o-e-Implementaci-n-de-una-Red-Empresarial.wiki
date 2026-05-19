@@ -10,7 +10,7 @@
 |---|---|---|
 | Servidor web alojado en la **DMZ** | ✅ Cumplido | SRV-WEB (10.0.64.18) en zona DMZ (10.0.64.16/28) |
 | Acceso **desde la LAN** | ✅ Cumplido | `https://jcsp.net` carga desde PC-Empleado-01 |
-| Nombre con formato `iniciales.net` | ✅ Cumplido | **`jcsp.net`** (Juan Camilo + Sofía Prada) |
+| Nombre con formato `iniciales.net` | ✅ Cumplido | **`jcsp.net`** (Juan Camilo + Sofy Prada) |
 | Resolución por el **servidor de nombres** | ✅ Cumplido | Zona forward `jcsp.net` en SRV-AD-DNS |
 | Acceso **seguro** | ✅ Cumplido | HTTPS con certificado TLS; HTTP redirige a HTTPS |
 
