@@ -332,24 +332,5 @@ NTDS/
 
 ---
 
-## B.8 Inventario de archivos a entregar al docente
-
-Como parte del entregable en MS Teams:
-
-| Archivo / Carpeta | Equipo origen | Tamaño aprox | Observaciones |
-|---|---|---|---|
-| `pfSense_config.xml` | pfSense | ~50 KB | Configuración completa |
-| `ad_users.csv` + `ad_groups.csv` + `ad_ous.csv` | SRV-AD-DNS | ~10 KB | Sin hashes de password |
-| `GPO_*_backup/` | SRV-AD-DNS | ~500 KB | Backups de las 2 GPOs custom |
-| `*.dns` | SRV-AD-DNS | ~5 KB | Zonas DNS |
-| `DefaultDomainPolicy_settings.txt` | SRV-AD-DNS | ~1 KB | Policies activas |
-| `smbshare_config.txt` + `ntfs_acl_export.txt` | SRV-FILES | ~3 KB | ACL del share |
-| `nginx.conf` + `jcsp.net.conf` + `jcsp.net.crt` | SRV-WEB | ~10 KB | Sin llave privada |
-| `ipconfig_output.txt` + `gpresult_*.html` | PC-Empleado-01 | ~50 KB | Evidencia de GPOs aplicadas |
-| **Total** | | **~700 KB** | Cabe en un .zip pequeño |
-
-> 📦 **Empaquetar todo en**: `configs_PF_RCD_jcsp_2026-1.zip` y subir como **archivo separado** en MS Teams.
-
----
 
 ⬅ [A. Uso de IA](A-Uso-de-IA) · ➡ [C. Referencias IEEE](C-Referencias-IEEE)
