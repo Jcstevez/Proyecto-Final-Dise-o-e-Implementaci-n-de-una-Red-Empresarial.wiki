@@ -58,7 +58,6 @@ jcsp.local
 | `Soporte-tecnico` | Seguridad | Global | `soporte01` | Eximir de SRP, autorizar acceso a SMB, otorgar capacidades de desbloqueo |
 | `Domain Admins` | Seguridad | Global | `Administrador` | Cuenta administrativa del dominio |
 
-📷 *[CAPTURA: R5_ADUC_estructura_OUs.png]*
 
 ---
 
@@ -91,7 +90,7 @@ Set-ADDefaultDomainPasswordPolicy -Identity jcsp.local `
 | LockoutObservationWindow | 30 min | ✅ |
 | PasswordHistoryCount | 5 | ✅ (bonus) |
 
-📷 *[CAPTURA: R5.4_R5.5_politica_dominio_aplicada.png]*
+
 
 ---
 
@@ -131,9 +130,6 @@ A continuación se valida cada sub-política con evidencia del comportamiento es
 | `empleado01` (OU_Empleados) | Panel de Control bloqueado con mensaje del administrador | ✅ Validado |
 | `soporte01` (OU_Soporte) | Panel de Control accesible sin restricciones | ✅ Validado |
 
-📷 Capturas:
-- *[CAPTURA: R5.1_empleado01_PanelControl_bloqueado.png]*
-- *[CAPTURA: R5.1_soporte01_PanelControl_OK.png]*
 
 ### R5.2 — Deshabilitar CMD (usuarios normales)
 
@@ -144,9 +140,6 @@ A continuación se valida cada sub-política con evidencia del comportamiento es
 | `empleado01` | CMD bloqueado: *"El símbolo del sistema ha sido deshabilitado por su administrador"* — ✅ |
 | `soporte01` | CMD accesible, ejecuta comandos normalmente — ✅ |
 
-📷 Capturas:
-- *[CAPTURA: R5.2_empleado01_CMD_bloqueado.png]*
-- *[CAPTURA: R5.2_soporte01_CMD_OK.png]*
 
 ### R5.3 — Restringir instalación de software (todos excepto Soporte-tecnico)
 
@@ -162,9 +155,6 @@ Implementado mediante **arquitectura de defensa en profundidad de dos capas**:
 
 **Justificación de la arquitectura**: la combinación SRP + UAC alinea la autorización al rol del directorio, en línea con el principio de mínimo privilegio. Los analistas de Soporte-tecnico poseen credenciales de administrador local porque su función operativa lo requiere; los empleados regulares no.
 
-📷 Capturas:
-- *[CAPTURA: R5.6_empleado01_UAC_sin_admin.png]*
-- *[CAPTURA: R6.2_soporte01_7zip_instalado.png]*
 
 ### R5.4 — Deshabilitar cuenta de invitado (todos)
 
@@ -183,9 +173,6 @@ Get-ADUser -Filter * -Properties Enabled | Where-Object {$_.SID -like "*-501"} |
 
 **Resultado**: ambos retornan `Cuenta activa: No` / `Enabled: False`.
 
-📷 Capturas:
-- *[CAPTURA: R5.3_invitado_local_deshabilitado.png]*
-- *[CAPTURA: R5.3_invitado_dominio_deshabilitado.png]*
 
 ### R5.5 — Longitud mínima de contraseña: 10 caracteres
 
@@ -210,7 +197,6 @@ Set-ADAccountPassword -Identity test_lockout -Reset `
 # Resultado: ✅ Cambio exitoso
 ```
 
-📷 *[CAPTURA: R5.4_validacion_3_casos_DC.png]*
 
 ### R5.6 — Complejidad de contraseña
 
@@ -248,7 +234,6 @@ badPwdCount           : 3
 lastBadPasswordAttempt: 19/05/2026 1:42:09
 ```
 
-📷 *[CAPTURA: R5.5_lockout_disparado_REAL.png]*
 
 #### Desbloqueo por Soporte-tecnico
 
@@ -265,7 +250,6 @@ Get-ADUser test_lockout -Properties LockedOut
 # Resultado: LockedOut : False
 ```
 
-📷 *[CAPTURA: R5.5_desbloqueo_exitoso.png]*
 
 ---
 
@@ -285,7 +269,6 @@ El usuario es parte de los siguientes Grupos de seguridad:
    - JCSP\soporte-tecnico ← confirmado
 ```
 
-📷 *[CAPTURA: R5_gpresult_soporte01.png]*
 
 ### Para `empleado01` en `OU_Empleados`
 
@@ -297,7 +280,6 @@ Objetos de directiva de grupo aplicados:
    - GPO_Restriccion_Software (aplicada, restringe ejecución)
 ```
 
-📷 *[CAPTURA: R5_gpresult_empleado01.png]*
 
 ---
 
