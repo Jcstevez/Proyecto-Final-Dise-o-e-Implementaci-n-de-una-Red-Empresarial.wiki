@@ -1,5 +1,7 @@
 # R3 — Acceso Restringido y Filtrado a Internet
 
+> **Enunciado del requerimiento:**
+> *"Los dispositivos de la LAN deben tener acceso a Internet, pero este acceso debe filtrarse por categorías de contenido. Específicamente, deben bloquearse los sitios web no autorizados. El equipo debe proponer e implementar el mecanismo de filtrado adecuado."*
 ---
 
 ## R3.1 Resumen ejecutivo
