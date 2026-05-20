@@ -1,4 +1,6 @@
 # R1 — Segmentación de Red en Zonas de Seguridad
+> **Enunciado del requerimiento:**
+> *"Debe existir al menos una zona para la red de área local (LAN) donde operan los equipos de los empleados, una zona para los servidores internos de la organización (no accesibles directamente desde Internet) y una zona desmilitarizada (DMZ) para los servidores que deben ser accesibles desde Internet o desde la LAN de forma controlada. Un dispositivo de control de acceso debe gestionar el tráfico entre todas las zonas."*
 ---
 
 ## R1.1 Resumen ejecutivo
