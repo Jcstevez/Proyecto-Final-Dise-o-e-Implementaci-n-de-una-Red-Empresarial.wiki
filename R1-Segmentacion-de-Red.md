@@ -22,7 +22,7 @@ La red de SurConnect IT Solutions se segmentó en **cuatro zonas de seguridad l�
 | **SERVIDORES** | 10.0.64.0/28 | em2 | VMnet3 (Host-only) | Servidores internos (DC, FS) |
 | **DMZ** | 10.0.64.16/28 | em3 | VMnet4 (Host-only) | Servidores expuestos a LAN/WAN (Web) |
 
-> 📷 **[CAPTURA: R1_pfSense_interfaces.png]** — Pestaña Interfaces de pfSense mostrando las cuatro zonas activas.
+>
 
 ---
 
@@ -150,8 +150,6 @@ Las cuatro interfaces aparecen "up" con sus respectivas IPs:
 | SERVIDORES | ✅ up | 10.0.64.1/28 | 00:0c:29:xx:xx:xx |
 | DMZ | ✅ up | 10.0.64.17/28 | 00:0c:29:xx:xx:xx |
 
-> 📷 **[CAPTURA: R1_interfaces_status_UP.png]** — Status → Interfaces con las cuatro UP.
-
 ### R1.7.2 Validación de aislamiento entre zonas
 
 #### Test 1: VM solo en VMnet3 NO ve VMs de VMnet4 sin pfSense
@@ -187,8 +185,6 @@ RemotePort       : 443
 TcpTestSucceeded : True       # HTTPS hacia SRV-WEB funciona
 ```
 
-> 📷 **[CAPTURA: R1_dmz_no_alcanza_servidores.png]** — Ping desde SRV-WEB a SRV-AD-DNS sin respuesta.
-
 #### Test 3: LAN sí puede alcanzar SERVIDORES (con servicios permitidos)
 
 ```
@@ -202,8 +198,6 @@ TcpTestSucceeded : True
 PS C:\> Test-NetConnection 10.0.64.2 -Port 1722  # RPC random
 TcpTestSucceeded : False     # ✅ Bloqueado por la regla de mínimo privilegio
 ```
-
-> 📷 **[CAPTURA: R1_lan_a_servidores_permitido_y_bloqueado.png]** — Mezcla de tests TCP exitosos y fallidos según la regla.
 
 ---
 
@@ -235,18 +229,6 @@ Si pfSense cae, **toda la red queda inoperante**. Mejoras propuestas en [9.2 Mej
 ### Hallazgo (mejora pendiente): no hay segregación dentro de la LAN
 
 Los 9 000 empleados conviven en una sola LAN /18. Mejora futura: VLANs por departamento (Desarrollo, Operaciones, Soporte, Cumplimiento), cada una con sus propias reglas.
-
----
-
-## R1.10 Capturas relacionadas (banco completo)
-
-> 📷 **[CAPTURA: R1_pfSense_interfaces.png]** — Pestaña Interfaces.
-> 📷 **[CAPTURA: R1_interfaces_status_UP.png]** — Status → Interfaces.
-> 📷 **[CAPTURA: R1_firewall_rules_LAN.png]** — Reglas en LAN.
-> 📷 **[CAPTURA: R1_firewall_rules_SERVIDORES.png]** — Reglas en SERVIDORES.
-> 📷 **[CAPTURA: R1_firewall_rules_DMZ.png]** — Reglas en DMZ.
-> 📷 **[CAPTURA: R1_dmz_no_alcanza_servidores.png]** — Test negativo DMZ→SERVIDORES.
-> 📷 **[CAPTURA: R1_lan_a_servidores_permitido_y_bloqueado.png]** — Mezcla LAN→SERVIDORES.
 
 ---
 
