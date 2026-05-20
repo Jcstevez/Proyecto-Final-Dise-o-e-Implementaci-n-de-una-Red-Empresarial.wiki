@@ -1,4 +1,6 @@
 # R2 — Control de Acceso a los Recursos
+> **Enunciado del requerimiento:**
+> *"La administración de los servidores debe realizarse exclusivamente a través de protocolos seguros: SSH para servidores Linux y RDP para servidores Windows. Queda prohibido el uso de otras herramientas de acceso remoto como TeamViewer, AnyDesk o similares. El dispositivo de control de acceso debe garantizar el cumplimiento de esta política."*
 
 ---
 
