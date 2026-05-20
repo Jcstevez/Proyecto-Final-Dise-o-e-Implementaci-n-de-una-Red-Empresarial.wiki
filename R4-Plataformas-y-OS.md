@@ -48,7 +48,6 @@ Version:  2.7.2-RELEASE (amd64) | built on Wed Dec 6 12:34:21 UTC 2023
 CPU Type: Intel(R) Core(TM) ...
 ```
 
-> 📷 **[CAPTURA: R4_pfSense_version.png]** — Dashboard de pfSense mostrando la versión 2.7.2 y kernel FreeBSD 14.
 
 ### R4.3.2 SRV-AD-DNS
 
@@ -69,8 +68,6 @@ Edition: Windows Server 2025 Standard
 Version: 24H2 (Build 26100.xxxx)
 ```
 
-> 📷 **[CAPTURA: R4_DC_winver.png]** — `winver` en SRV-AD-DNS.
-
 ### R4.3.3 SRV-FILES
 
 ```powershell
@@ -79,7 +76,6 @@ WindowsProductName    : Windows Server 2025 Standard
 WindowsVersion        : 24H2
 ```
 
-> 📷 **[CAPTURA: R4_FILES_winver.png]** — `winver` en SRV-FILES.
 
 ### R4.3.4 SRV-WEB
 
@@ -96,7 +92,7 @@ ID=kali
 ID_LIKE=debian
 ```
 
-> 📷 **[CAPTURA: R4_Kali_uname.png]** — `uname` y `/etc/os-release` en SRV-WEB.
+
 
 ### R4.3.5 PC-Empleado-01
 
@@ -114,7 +110,7 @@ Edition: Windows 11 Pro
 Version: 24H2 (Build 26100.xxxx)
 ```
 
-> 📷 **[CAPTURA: R4_PC_winver.png]** — `winver` en PC-Empleado-01.
+
 
 ---
 
@@ -192,15 +188,6 @@ Todos los SO conviven sin problemas:
 
 ---
 
-## R4.9 Capturas resumen
-
-> 📷 **[CAPTURA: R4_pfSense_version.png]** — Versión pfSense.
-> 📷 **[CAPTURA: R4_DC_winver.png]** — Win Server 2025 en DC.
-> 📷 **[CAPTURA: R4_FILES_winver.png]** — Win Server 2025 en FS.
-> 📷 **[CAPTURA: R4_Kali_uname.png]** — Kali Linux 2025.2 en SRV-WEB.
-> 📷 **[CAPTURA: R4_PC_winver.png]** — Win 11 Pro 24H2 en PC-Empleado-01.
-
----
 
 ## Referencias
 
