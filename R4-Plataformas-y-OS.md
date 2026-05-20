@@ -1,5 +1,6 @@
 # R4 — Plataforma de Equipos Clientes y Servidores
-
+> **Enunciado del requerimiento:**
+> *"Los equipos clientes de los empleados deben correr Windows o Linux. Los servidores pueden correr Windows Server o Linux, según lo que el equipo considere más adecuado para cada servicio. El equipo debe justificar la selección del sistema operativo para cada servidor en su propuesta."*
 ---
 
 ## R4.1 Resumen ejecutivo
