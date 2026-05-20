@@ -50,7 +50,6 @@ Aunque pfSense por defecto bloquea lo que no se permite explícitamente, se agre
 | 6 | **Block (log)** | TCP | LAN net | 10.0.64.0/28 | Any (excepto reglas A, B previas) | Bloquea cualquier otro acceso a SERVIDORES |
 | 7 | **Block (log)** | TCP | LAN net | 10.0.64.16/28 | Any (excepto regla C previa) | Bloquea cualquier otro acceso a DMZ |
 
-> 📷 **[CAPTURA: R2_firewall_rules_acceso_remoto.png]** — Pestaña LAN de Firewall Rules con las reglas de R2.
 
 ---
 
@@ -77,9 +76,6 @@ Get-NetTCPConnection -LocalPort 3389 -State Listen
 # LocalAddress: 0.0.0.0, LocalPort: 3389
 ```
 
-> 📷 **[CAPTURA: R2_RDP_habilitado_DC.png]** — Configuración RDP en SRV-AD-DNS.
-> 📷 **[CAPTURA: R2_RDP_habilitado_FILES.png]** — Configuración RDP en SRV-FILES.
-
 ### R2.4.2 SSH en SRV-WEB
 
 En Kali Linux:
@@ -102,8 +98,6 @@ sudo systemctl status ssh
 sudo ss -tlnp | grep :22
 # LISTEN 0 128 *:22 *:* users:(("sshd",pid=...))
 ```
-
-> 📷 **[CAPTURA: R2_SSH_habilitado_SRV-WEB.png]** — SSH escuchando en SRV-WEB.
 
 ---
 
@@ -129,7 +123,7 @@ Run → mstsc → Computer: 10.0.64.2 → Connect
 
 Mismo procedimiento, IP destino `10.0.64.3`.
 
-> 📷 **[CAPTURA: R2_RDP_LAN_a_FILES.png]** — Sesión RDP activa al FS.
+
 
 ### R2.5.3 ✅ Test positivo — SSH desde LAN al SRV-WEB
 
@@ -148,8 +142,7 @@ juanesot
 juanesot@SRV-WEB:~$ exit
 ```
 
-> 📷 **[CAPTURA: R2_SSH_LAN_a_SRV-WEB_exitoso.png]** — Sesión SSH funcionando.
-> 📷 **[CAPTURA: R2_SRV-WEB_identidad_red.png]** — Identidad de red de SRV-WEB.
+
 
 ### R2.5.4 ❌ Test negativo — Telnet bloqueado
 
@@ -163,7 +156,6 @@ PingSucceeded    : True
 
 Telnet ni siquiera completa el three-way handshake.
 
-> 📷 **[CAPTURA: R2_telnet_bloqueado.png]** — Test-NetConnection en Telnet fallando.
 
 ### R2.5.5 ❌ Test negativo — VNC bloqueado
 
@@ -183,7 +175,7 @@ TcpTestSucceeded : False
 
 Esto se documenta como **hallazgo positivo**: confirma que la política no es "abrir todo y bloquear lo malo", sino "bloquear todo y abrir solo lo esencial".
 
-> 📷 **[CAPTURA: R2_RPC_1722_bloqueado.png]** — Bloqueo de RPC dinámico.
+
 
 ### R2.5.7 Matriz consolidada de protocolos por servidor
 
@@ -201,9 +193,7 @@ Esto se documenta como **hallazgo positivo**: confirma que la política no es "a
 | SRV-WEB | 23 | Telnet | LAN | ❌ Bloqueado |
 | SRV-WEB | 5900 | VNC | LAN | ❌ Bloqueado |
 
-> 📷 **[CAPTURA: R2_matriz_DC.png]** — Capturas combinadas de tests al DC.
-> 📷 **[CAPTURA: R2_matriz_FILES.png]** — Capturas combinadas de tests al FS.
-> 📷 **[CAPTURA: R2_matriz_WEB.png]** — Capturas combinadas de tests al SRV-WEB.
+
 
 ---
 
@@ -221,8 +211,6 @@ May 18 23:15:11  Block  LAN  TCP  10.0.0.20:54322 → 10.0.64.2:5900 (rule "Bloq
 ```
 
 Esto permite **auditoría posterior**: si un atacante interno intenta usar herramientas no autorizadas, queda evidencia.
-
-> 📷 **[CAPTURA: R2_pfSense_logs_bloqueos.png]** — Logs del firewall con intentos bloqueados.
 
 ---
 
@@ -263,18 +251,6 @@ En este proyecto se aplica una combinación: **bloqueo de puertos + restricción
 
 ---
 
-## R2.9 Capturas resumen
-
-> 📷 **[CAPTURA: R2_firewall_rules_acceso_remoto.png]** — Reglas R2 en pfSense.
-> 📷 **[CAPTURA: R2_RDP_habilitado_DC.png]** — RDP habilitado en DC.
-> 📷 **[CAPTURA: R2_RDP_habilitado_FILES.png]** — RDP habilitado en FS.
-> 📷 **[CAPTURA: R2_SSH_habilitado_SRV-WEB.png]** — SSH habilitado en Web.
-> 📷 **[CAPTURA: R2_RDP_LAN_a_DC.png]** — Sesión RDP funcional al DC.
-> 📷 **[CAPTURA: R2_RDP_LAN_a_FILES.png]** — Sesión RDP funcional al FS.
-> 📷 **[CAPTURA: R2_SSH_LAN_a_SRV-WEB_exitoso.png]** — SSH funcional al Web.
-> 📷 **[CAPTURA: R2_telnet_bloqueado.png]** — Telnet bloqueado.
-> 📷 **[CAPTURA: R2_RPC_1722_bloqueado.png]** — RPC bloqueado.
-> 📷 **[CAPTURA: R2_pfSense_logs_bloqueos.png]** — Logs de pfSense con bloqueos.
 
 ---
 
