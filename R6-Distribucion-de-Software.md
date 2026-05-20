@@ -84,7 +84,6 @@ Get-SmbShareAccess -Name "SoftwareAutorizado"
 # SoftwareAutorizado *         JCSP\Domain Admins     Allow             Full
 ```
 
-> 📷 **[CAPTURA: R6_GetSmbShareAccess.png]** — Output del `Get-SmbShareAccess`.
 
 ### R6.3.3 Configuración NTFS
 
@@ -117,7 +116,7 @@ Set-Acl "C:\Shares\SoftwareAutorizado" $acl
 
 > ⚠️ **Mejora pendiente**: en la implementación actual, el grupo `Users` aún tiene permisos NTFS de lectura heredados de la raíz del volumen. Se proponen como [9.2 Mejoras](9.2-Mejoras-Propuestas) endurecer NTFS removiendo `Users` para alinear con principio de mínimo privilegio. Aunque el share-level ya bloquea el acceso, defensa en profundidad sugiere alinear ambas capas.
 
-> 📷 **[CAPTURA: R6_NTFS_security_tab.png]** — Pestaña Security del folder, mostrando los permisos.
+
 
 ### R6.3.4 Contenido inicial del share
 
@@ -137,9 +136,6 @@ Get-ChildItem "C:\Shares\SoftwareAutorizado"
 # ----                -------------         ------ ----
 # -a----        2026-05-18  23:14         1856608 7z2601-x64.exe
 ```
-
-> 📷 **[CAPTURA: R6_contenido_share.png]** — Listado del directorio `C:\Shares\SoftwareAutorizado` con el instalador.
-
 ---
 
 ## R6.4 Reglas de firewall asociadas
@@ -177,7 +173,6 @@ Alternativamente, abriendo `\\SRV-FILES\SoftwareAutorizado` en File Explorer:
 > *Windows cannot access \\SRV-FILES\SoftwareAutorizado*
 > *Check the spelling of the name. Otherwise, there might be a problem with your network.*
 
-> 📷 **[CAPTURA: R6_empleado01_acceso_denegado.png]** — Mensaje de access denied al usuario empleado01.
 
 ### R6.5.2 Caso 2 — Usuario de soporte accede (DEBE FUNCIONAR)
 
@@ -191,7 +186,6 @@ Se abre un Explorer corriendo como `soporte01`. Allí se navega a `\\SRV-FILES\S
 
 **Resultado observado**: listado del share con el archivo `7z2601-x64.exe` visible.
 
-> 📷 **[CAPTURA: R6_soporte01_acceso_OK.png]** — Explorer mostrando el contenido del share.
 
 ### R6.5.3 Caso 3 — Soporte técnico instala el software (DEBE FUNCIONAR)
 
@@ -201,9 +195,6 @@ Doble click sobre `7z2601-x64.exe`:
 2. Wizard de instalación de 7-Zip 26.01 (x64) aparece.
 3. Click en "Install".
 4. Aparece "7-Zip 26.01 (x64) is installed" con la barra verde llena.
-
-> 📷 **[CAPTURA: R6_7zip_wizard.png]** — Wizard de instalación de 7-Zip abierto.
-> 📷 **[CAPTURA: R6_7zip_instalado.png]** — Mensaje "7-Zip 26.01 (x64) is installed".
 
 ### R6.5.4 Caso 4 — Empleado normal intenta ejecutar el instalador (DEBE FALLAR)
 
@@ -220,7 +211,6 @@ Esto demuestra la **defensa en profundidad** del R6 + R5.7:
 
 Detalle en [R5 — Sub-política 7](R5-Autenticacion-Centralizada).
 
-> 📷 **[CAPTURA: R6_empleado01_SRP_bloqueado.png]** — Mensaje de SRP bloqueando la ejecución.
 
 ---
 
