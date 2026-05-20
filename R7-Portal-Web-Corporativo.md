@@ -155,7 +155,6 @@ nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 ```
 
-> 📷 **[CAPTURA: R7_nginx_t_OK.png]** — Output de `nginx -t` exitoso.
 
 ---
 
@@ -211,7 +210,7 @@ Página `index.html` con información de SurConnect IT Solutions:
 
 (Diseñado con CSS simple para verse profesional; ver capturas).
 
-> 📷 **[CAPTURA: R7_portal_jcsp_net.png]** — Portal cargando en el navegador.
+
 
 ---
 
@@ -262,7 +261,6 @@ Add-DnsServerResourceRecordA -ZoneName "jcsp.net" `
                               -IPv4Address "10.0.64.18"
 ```
 
-> 📷 **[CAPTURA: R7_DNS_zona_jcsp_net.png]** — DNS Manager mostrando la zona `jcsp.net` con sus registros A.
 
 ---
 
@@ -306,7 +304,7 @@ Name:    www.jcsp.net
 Address: 10.0.64.18
 ```
 
-> 📷 **[CAPTURA: R7_nslookup_jcsp_net.png]** — Resolución exitosa de `jcsp.net` a `10.0.64.18`.
+
 
 ### R7.7.2 Conectividad TCP/443
 
@@ -319,7 +317,6 @@ RemotePort       : 443
 TcpTestSucceeded : True
 ```
 
-> 📷 **[CAPTURA: R7_Test-NetConnection_443.png]** — Test exitoso al puerto 443.
 
 ### R7.7.3 Acceso desde el navegador
 
@@ -328,9 +325,6 @@ Abrir Edge en PC-Empleado-01 → escribir `https://jcsp.net` → press Enter:
 1. **Advertencia del navegador**: *"Your connection is not private"* (esperada por certificado autofirmado).
 2. Click en `Advanced → Continue to jcsp.net (unsafe)`.
 3. Carga el portal con HTML/CSS de SurConnect IT Solutions.
-
-> 📷 **[CAPTURA: R7_portal_carga_edge.png]** — Portal `jcsp.net` cargando en Edge.
-> 📷 **[CAPTURA: R7_HTTPS_padlock.png]** — Pestaña del navegador con icono HTTPS (aunque sea autofirmado).
 
 ### R7.7.4 Redirección HTTP → HTTPS
 
@@ -343,7 +337,7 @@ Server: nginx
 Location: https://jcsp.net/
 ```
 
-> 📷 **[CAPTURA: R7_curl_redirect_301.png]** — `curl` mostrando redirect 301 HTTP→HTTPS.
+
 
 ---
 
