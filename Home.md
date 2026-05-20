@@ -84,8 +84,3 @@ La implementación se realizó en un entorno virtualizado **VMware Workstation P
 
 ---
 
-## 🎥 Video del Proyecto
-
-[Enlace al video demostrativo de 10 min — completar al subir]
-
----
