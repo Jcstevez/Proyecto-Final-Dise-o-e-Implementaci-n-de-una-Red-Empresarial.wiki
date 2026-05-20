@@ -64,7 +64,7 @@ SquidGuard (helper de Squid)
 1. Buscar y **instalar `squid`** (versión 6.3).
 2. Buscar y **instalar `squidGuard`** (versión 1.4).
 
-> 📷 **[CAPTURA: R3_packages_instalados.png]** — Paquetes Squid y SquidGuard instalados.
+
 
 ---
 
@@ -102,7 +102,6 @@ Esto permite ver el log de tráfico en:
 pfSense → Services → Squid Proxy Server → Real Time
 ```
 
-> 📷 **[CAPTURA: R3_squid_real_time.png]** — Log en tiempo real mostrando peticiones permitidas y denegadas.
 
 ---
 
@@ -157,7 +156,7 @@ Para cada categoría a bloquear:
 | blk_BL_warez | **deny** |
 | Default access [all] | **allow** |
 
-> 📷 **[CAPTURA: R3_squidguard_common_acl.png]** — Common ACL con las categorías bloqueadas.
+
 
 ### R3.6.3 Mensaje de bloqueo personalizado
 
@@ -203,8 +202,7 @@ grep -v 'dns_v4_first' /usr/local/etc/squid/squid.conf > /tmp/squid.conf.new && 
 
 > 📝 **Análisis causa-raíz por capa TCP/IP** (ver sección 8.1): Este es un problema de **capa de aplicación (capa 7)**: incompatibilidad de versión entre el helper SquidGuard y el binario Squid. No es un problema de red.
 
-> 📷 **[CAPTURA: R3_bug_dns_v4_first.png]** — Log de Squid al fallar antes del workaround.
-> 📷 **[CAPTURA: R3_workaround_aplicado.png]** — Salida del comando sed exitoso y Squid iniciado.
+
 
 ---
 
@@ -229,7 +227,7 @@ Desde PC-Empleado-01:
 | `https://www.xvideos.com` | ❌ `ERR_TUNNEL_CONNECTION_FAILED` | R3_xvideos_bloqueado.png |
 | `https://www.pornhub.com` | ❌ `ERR_TUNNEL_CONNECTION_FAILED` | — |
 
-> 📷 **[CAPTURA: R3_navegador_bloqueado_xvideos.png]** — Edge mostrando el error de bloqueo.
+
 
 ### R3.8.3 ¿Por qué `ERR_TUNNEL_CONNECTION_FAILED` y no `403 Forbidden`?
 
@@ -245,7 +243,7 @@ El navegador realiza un `CONNECT www.xvideos.com:443 HTTP/1.1` hacia el proxy. S
 2026-05-18 23:30:25 10.0.0.20  TCP_MISS/200 4523 CONNECT www.google.com:443    - HIER_DIRECT/...
 ```
 
-> 📷 **[CAPTURA: R3_squid_log_bloqueos.png]** — Log de Squid mostrando entradas DENIED para sitios bloqueados.
+
 
 ---
 
@@ -282,20 +280,6 @@ Caso: un usuario intenta `https://www.xvideos.com`.
 4. **Tunneling sobre 443**: aplicaciones como Tor pueden tunneling por puerto 443. **Mitigación**: SSL Bump real con inspección de tráfico (mejora propuesta).
 
 ---
-
-## R3.12 Capturas resumen
-
-> 📷 **[CAPTURA: R3_packages_instalados.png]** — Squid y SquidGuard instalados.
-> 📷 **[CAPTURA: R3_squid_general.png]** — Configuración de Squid.
-> 📷 **[CAPTURA: R3_squidguard_common_acl.png]** — ACLs de SquidGuard.
-> 📷 **[CAPTURA: R3_blacklist_descargada.png]** — Categorías UT1 disponibles.
-> 📷 **[CAPTURA: R3_bug_dns_v4_first.png]** — Log del bug.
-> 📷 **[CAPTURA: R3_workaround_aplicado.png]** — Workaround.
-> 📷 **[CAPTURA: R3_playboy_bloqueado.png]** — Bloqueo de playboy.com.
-> 📷 **[CAPTURA: R3_xvideos_bloqueado.png]** — Bloqueo de xvideos.com.
-> 📷 **[CAPTURA: R3_google_OK.png]** — google.com permitido.
-> 📷 **[CAPTURA: R3_portal_interno_OK.png]** — jcsp.net permitido.
-> 📷 **[CAPTURA: R3_squid_log_bloqueos.png]** — Log de Squid con bloqueos.
 
 ---
 
